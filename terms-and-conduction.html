@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Next Trip Expedition — We Make Awesome Tours</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
+<!-- Font Awesome 6 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+    /* =========================================
+   TERMS & CONDITIONS - TRAVEL UI STYLES
+   ========================================= */
+.tc-travel {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--td);
+  line-height: 1.6;
+}
+
+/* ----- HERO BANNER ----- */
+.tc-hero-banner {
+  position: relative;
+  background: linear-gradient(135deg, var(--primary-blue), var(--navy));
+  padding: 4rem 2rem 5rem;
+  text-align: center;
+  color: var(--white);
+  overflow: hidden;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(244,196,45,0.15) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(78,197,245,0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.4rem 1rem; background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3); border-radius: 30px;
+  font-size: 0.9rem; font-weight: 500; margin-bottom: 1.25rem; backdrop-filter: blur(4px);
+}
+.tc-hero-banner h1 {
+  font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.2;
+}
+.tc-hero-banner > .hero-content > p {
+  font-size: 1.15rem; color: rgba(255,255,255,0.9); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;
+}
+.hero-quick-links { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+.quick-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.5rem 1rem; background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 20px;
+  color: var(--white); text-decoration: none; font-size: 0.9rem; transition: all 0.2s var(--ease);
+}
+.quick-link:hover { background: var(--gold); color: var(--td); border-color: var(--gold); transform: translateY(-2px); }
+
+/* ----- CONTACT BAR ----- */
+.tc-contact-bar {
+  display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+  padding: 1rem 2rem; background: var(--white); border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.contact-item { display: flex; align-items: center; gap: 0.5rem; color: var(--tm); font-size: 0.95rem; }
+.contact-item a { color: var(--primary-blue); text-decoration: none; font-weight: 500; }
+.contact-item a:hover { color: var(--light-blue); text-decoration: underline; }
+.contact-icon { width: 52px; text-align: center; color: var(--primary-blue); }
+.contact-divider { width: 1px; height: 24px; background: var(--border); }
+.contact-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.85rem;
+  background: var(--gold-bg); color: var(--td); border-radius: 20px; font-size: 0.85rem; font-weight: 500; border: 1px solid var(--gold);
+}
+.print-quick {
+  background: transparent; border: 1px solid var(--border); cursor: pointer;
+  padding: 0.45rem; border-radius: 8px; color: var(--tm); transition: all 0.2s var(--ease);
+  display: flex; align-items: center; justify-content: center;
+}
+.print-quick:hover { background: var(--gold-bg); color: var(--primary-blue); border-color: var(--gold); transform: scale(1.05); }
+
+/* ----- CONTAINER & SECTIONS ----- */
+.tc-container { margin: 0 auto; padding: 40px 3rem; }
+.tc-section { padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+.tc-section:last-of-type { border-bottom: none; }
+.section-icon { font-size: 2rem; color: var(--primary-blue); margin-bottom: 1rem; display: block; }
+.tc-section h2 {
+  font-family: var(--font-heading); font-size: 1.75rem; color: var(--td);
+  padding-bottom: 0.75rem;  display: inline-block;
+}
+
+/* ----- INFO GRID ----- */
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+.info-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+.info-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px var(--border); }
+.info-card.highlight { border-left: 4px solid var(--gold); background: linear-gradient(135deg, var(--gold-bg), var(--white)); }
+.info-card h3 { font-family: var(--font-heading); font-size: 1.2rem; color: var(--td); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+.contact-list { list-style: none; padding: 0; margin: 0; }
+.contact-list li { padding: 0.4rem 0; color: var(--tm); font-size: 0.95rem; display: flex; align-items: center; gap: 0.4rem; }
+.contact-list li::before { content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; color: var(--gold); font-size: 0.8rem; }
+.contact-list strong { color: var(--td); }
+.passport-alert { display: flex; align-items: flex-start; gap: 0.5rem; padding: 1rem; background: var(--white); border-radius: 8px; border: 1px solid var(--border); }
+.passport-icon { font-size: 1.4rem; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+.passport-alert p { margin: 0; font-size: 0.95rem; color: var(--tm); flex: 1; }
+.passport-alert mark { background: var(--gold-lt); color: var(--td); padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: 500; }
+
+/* ----- PAYMENT STEPS ----- */
+.payment-steps { display: flex; align-items: flex-start; gap: 1.5rem; margin: 1.5rem 0; flex-wrap: wrap; }
+.step-card { flex: 1; min-width: 250px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; position: relative; }
+.step-number { position: absolute; top: -12px; left: 20px; width: 32px; height: 32px; background: var(--primary-blue); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: var(--font-heading); font-size: 1rem; border: 3px solid var(--white); box-shadow: 0 2px 8px var(--border); }
+.step-card h3 { font-family: var(--font-heading); margin: 1rem 0 0.5rem; color: var(--td); display: flex; align-items: center; gap: 0.5rem; }
+.step-desc { color: var(--tm); font-size: 0.95rem; margin-bottom: 1rem; }
+.step-details { display: flex; flex-direction: column; gap: 0.75rem; }
+.amount-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.85rem; background: var(--gold-bg); color: var(--td); border-radius: 20px; font-weight: 600; font-size: 1.1rem; border: 1px solid var(--gold); width: fit-content; }
+.timeline-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.75rem; background: var(--light-blue); color: var(--white); border-radius: 20px; font-weight: 500; font-size: 0.9rem; }
+.payment-options { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.option-tag { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.7rem; background: var(--bg); border-radius: 15px; font-size: 0.85rem; color: var(--tm); border: 1px solid var(--border); }
+.option-tag.primary { background: var(--primary-blue); color: var(--white); border-color: var(--primary-blue); }
+.step-arrow { font-size: 1.3rem; color: var(--light-blue); align-self: center; display: flex; align-items: center; }
+.section-note { display: flex; align-items: flex-start; gap: 0.5rem; background: #e8f4fd; border-left: 4px solid var(--light-blue); padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin-top: 1.5rem; font-size: 0.95rem; color: var(--tm); }
+.section-note strong { color: var(--td); }
+
+/* ----- ALERTS & PROCEDURE ----- */
+.alert-box { padding: 1.25rem; border-radius: var(--radius); margin: 1.5rem 0; border-left: 4px solid; }
+.alert-critical { background: #fef2f2; border-left-color: #dc3545; }
+.alert-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+.alert-icon { font-size: 1.3rem; color: #dc3545; }
+.alert-box strong { color: var(--td); font-size: 1.05rem; }
+.alert-box p { margin: 0; color: var(--tm); font-size: 0.95rem; }
+.procedure-box { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+.procedure-box h3 { margin: 0 0 0.75rem; color: var(--td); font-family: var(--font-heading); display: flex; align-items: center; gap: 0.5rem; }
+.procedure-steps { margin: 0; padding-left: 1.25rem; color: var(--tm); }
+.procedure-steps li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+
+/* ----- 🌟 PENALTY CARD GRID ----- */
+.section-intro { color: var(--tm); margin: 0.5rem 0 1.5rem; font-size: 0.95rem; }
+.penalty-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+.penalty-card {
+  background: var(--white); border: 2px solid var(--border); border-radius: var(--radius);
+  padding: 1.5rem; transition: all 0.25s var(--ease); position: relative; overflow: hidden;
+}
+.penalty-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--border); }
+.penalty-card.low { border-color: #2ecc71; } .penalty-card.low::before { background: #2ecc71; }
+.penalty-card.medium { border-color: #f39c12; } .penalty-card.medium::before { background: #f39c12; }
+.penalty-card.high { border-color: #e74c3c; } .penalty-card.high::before { background: #e74c3c; }
+.penalty-card.critical { border-color: #dc3545; } .penalty-card.critical::before { background: #dc3545; }
+
+.penalty-card.low:hover { border-color: #27ae60; transform: translateY(-4px); box-shadow: 0 10px 30px rgba(46, 204, 113, 0.15); }
+.penalty-card.medium:hover { border-color: #e67e22; transform: translateY(-4px); box-shadow: 0 10px 30px rgba(243, 156, 18, 0.15); }
+.penalty-card.high:hover { border-color: #c0392b; transform: translateY(-4px); box-shadow: 0 10px 30px rgba(231, 76, 60, 0.15); }
+.penalty-card.critical:hover { border-color: #bd2130; transform: translateY(-4px); box-shadow: 0 10px 30px rgba(220, 53, 69, 0.2); }
+
+.penalty-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+.card-badge { font-size: 1.3rem; color: var(--primary-blue); }
+.severity-badge { padding: 0.25rem 0.65rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.severity-badge.low { background: #d4edda; color: #155724; }
+.severity-badge.medium { background: #fff3cd; color: #856404; }
+.severity-badge.high { background: #f8d7da; color: #721c24; }
+.severity-badge.critical { background: #dc3545; color: var(--white); }
+
+.penalty-timeframe { display: flex; align-items: center; gap: 0.5rem; color: var(--tm); font-size: 0.9rem; margin-bottom: 1.25rem; }
+.penalty-timeframe i { color: var(--light-blue); }
+
+.penalty-amount-wrapper { text-align: center; padding: 1rem 0; margin: 0.75rem 0; background: var(--bg); border-radius: 8px; }
+.penalty-amount { display: block; font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; line-height: 1; margin-bottom: 0.25rem; }
+.penalty-card.low .penalty-amount { color: #27ae60; }
+.penalty-card.medium .penalty-amount { color: #e67e22; }
+.penalty-card.high .penalty-amount { color: #c0392b; }
+.penalty-card.critical .penalty-amount { color: #dc3545; }
+.penalty-label { font-size: 0.85rem; color: var(--tl); font-weight: 500; }
+
+.penalty-footer { display: flex; align-items: center; justify-content: center; gap: 0.4rem; padding-top: 0.75rem; border-top: 1px dashed var(--border); font-size: 0.85rem; color: var(--tm); }
+.penalty-footer.critical { color: #dc3545; font-weight: 500; }
+.penalty-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--tl); }
+.legend-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; }
+.legend-dot.low { color: #2ecc71; } .legend-dot.medium { color: #f39c12; } .legend-dot.high { color: #e74c3c; } .legend-dot.critical { color: #dc3545; }
+
+/* ----- CHECKLIST ----- */
+.checklist-container { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-top: 1rem; }
+.checklist-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.checklist-header i { font-size: 1.5rem; }
+.checklist-header h3 { margin: 0; font-family: var(--font-heading); color: var(--td); display: flex; align-items: center; gap: 0.5rem; }
+.checklist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.checklist li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.5rem 0; }
+.checklist input[type="checkbox"] { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--primary-blue); cursor: not-allowed; opacity: 0.7; }
+.checklist label { color: var(--tm); font-size: 0.95rem; line-height: 1.5; cursor: default; }
+
+/* ----- PRIVACY SECTION ----- */
+.privacy-focus { background: linear-gradient(135deg, #f8fbff, var(--bg)); border-radius: var(--radius); padding: 2rem !important; margin: 1.5rem 0; border: 1px solid var(--border); }
+.privacy-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+.privacy-card { background: var(--white); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--border); transition: all 0.2s var(--ease); text-align: center; }
+.privacy-card:hover { border-color: var(--light-blue); box-shadow: 0 6px 20px var(--border); }
+.privacy-card.trusted { border-color: var(--gold); background: var(--gold-bg); }
+.card-icon { font-size: 1.8rem; color: var(--primary-blue); margin-bottom: 0.75rem; display: block; }
+.privacy-card h4 { font-family: var(--font-heading); margin: 0 0 0.5rem; color: var(--td); font-size: 1.1rem; }
+.privacy-card p { margin: 0; font-size: 0.9rem; color: var(--tm); }
+.trust-badge { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem; padding: 0.4rem 0.85rem; background: rgba(30,90,142,0.1); border-radius: 20px; font-size: 0.85rem; font-weight: 500; color: var(--primary-blue); }
+
+/* ----- UPDATE CARD ----- */
+.update-card { display: flex; gap: 1rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-top: 1rem; align-items: flex-start; }
+.update-icon { width: 40px; height: 40px; background: var(--light-blue); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--white); font-size: 1.2rem; }
+.update-card p { margin: 0 0 0.5rem; color: var(--tm); }
+.update-card p:last-child { margin-bottom: 0; }
+.update-subtext { font-size: 0.9rem; font-style: italic; color: var(--tl); }
+
+/* ----- CTA SECTION ----- */
+.tc-cta-section { background: linear-gradient(135deg, var(--primary-blue), var(--navy)); border-radius: var(--radius); padding: 3rem 2rem; text-align: center; color: var(--white); margin-top: 2rem; }
+.cta-content h3 { font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.6rem; }
+.cta-content > p { color: rgba(255,255,255,0.9); margin-bottom: 1.75rem; max-width: 550px; margin-left: auto; margin-right: auto; }
+.cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.9rem 1.75rem; border-radius: var(--radius); font-weight: 600; font-family: var(--font-heading); text-decoration: none; transition: all 0.2s var(--ease); font-size: 1rem; border: none; cursor: pointer; }
+.btn-primary { background: var(--gold); color: var(--td); }
+.btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(244,196,45,0.4); }
+.btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.7); }
+.btn-outline:hover { background: rgba(255,255,255,0.15); border-color: var(--white); }
+.btn-lg { padding: 1rem 2rem; font-size: 1.05rem; }
+.cta-note { display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.9rem; color: rgba(255,255,255,0.8); margin: 0; }
+
+/* ----- RESPONSIVE ----- */
+@media (max-width: 768px) {
+  .tc-hero-banner { padding: 3rem 1.5rem 4rem; }
+  .tc-hero-banner h1 { font-size: 2rem; }
+  .tc-contact-bar { flex-wrap: wrap; padding: 0.75rem 1rem; gap: 0.75rem; }
+  .contact-divider { display: none; }
+  .payment-steps { flex-direction: column; }
+  .step-arrow { transform: rotate(90deg); margin: -0.5rem 0; }
+  .cta-buttons { flex-direction: column; align-items: center; }
+  .btn { width: 100%; max-width: 300px; justify-content: center; }
+  .alert-header, .checklist-header, .info-card h3, .step-card h3 { flex-wrap: wrap; }
+}
+@media (max-width: 480px) {
+  .tc-container { padding: 1.5rem 1rem 3rem; }
+  .tc-section { padding: 2rem 0; }
+  .tc-section h2 { font-size: 1.5rem; }
+  .hero-quick-links { flex-direction: column; align-items: center; }
+  .quick-link { width: 100%; max-width: 250px; justify-content: center; }
+  .penalty-grid { grid-template-columns: 1fr; }
+  .penalty-amount { font-size: 2rem; }
+}
+
+/* ----- PRINT & ACCESSIBILITY ----- */
+@media print {
+  .tc-hero-banner, .tc-contact-bar, .cta-buttons, .quick-link, .checklist input, 
+  .print-quick, .btn { display: none !important; }
+  .tc-travel { background: white; color: black; }
+  .tc-container { padding: 0; max-width: 100%; }
+  .tc-section { break-inside: avoid; page-break-inside: avoid; }
+  .penalty-grid { break-inside: avoid; }
+  .penalty-card { border: 1px solid #000 !important; box-shadow: none !important; }
+  .privacy-card, .info-card, .alert-box { border: 1px solid #ccc !important; box-shadow: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.tc-section:target { scroll-margin-top: 180px; animation: sectionHighlight 1.2s ease; }
+@keyframes sectionHighlight { 0%, 100% { background: transparent; } 25% { background: var(--gold-bg); } }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--light-blue); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ======================================================
+     NAVBAR
+     ====================================================== -->
+<nav id="navbar" class="blog-nav">
+  <a class="nav-logo" href="index.php">
+    <div>
+      <img src="./assets/image/travel-logo.png" alt="Next Trip Expedition">
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="index.php"><i class="fas fa-home"></i>Home</a></li>
+  </ul>
+
+ 
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#destinations"><i class="fa-solid fa-map-location-dot"></i>Destinations</a>
+  <a href="#services"><i class="fa-solid fa-concierge-bell"></i>Services</a>
+  <a href="#about"><i class="fa-solid fa-circle-info"></i>About</a>
+  <a href="#trips"><i class="fa-solid fa-route"></i>Trips</a>
+  <a href="#contact"><i class="fa-solid fa-envelope"></i>Contact</a>
+  <a href="#contact" style="color:var(--gold);font-weight:700;"><i class="fa-solid fa-calendar-check"></i>Book Now</a>
+</div>
+
+<main class="tc-travel">
+  <!-- Hero Banner -->
+  <section class="tc-hero-banner">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-badge"><i class="fas fa-plane-departure"></i> Travel Policy</span>
+      <h1>Terms and Conditions</h1>
+      <p>Everything you need to know before booking your journey with Next Trip Expedition</p>
+      <div class="hero-quick-links">
+        <a href="#reservation" class="quick-link"><i class="fas fa-list-check"></i> Reservation</a>
+        <a href="#payment" class="quick-link"><i class="fas fa-credit-card"></i> Payment</a>
+        <a href="#cancellation" class="quick-link"><i class="fas fa-circle-xmark"></i> Cancellation</a>
+        <a href="#privacy" class="quick-link"><i class="fas fa-shield-halved"></i> Privacy</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <div class="tc-container">
+    <!-- Contact Bar -->
+    <div class="tc-contact-bar">
+      <div class="contact-item"><i class="fas fa-phone-volume contact-icon"></i><a href="tel:+918595230598">+91-8595230598</a></div>
+      <div class="contact-divider"></div>
+      <div class="contact-item"><i class="fas fa-envelope contact-icon"></i><a href="mailto:operation@nextripexpedition.com">operation@nextripexpedition.com</a></div>
+      <div class="contact-divider"></div>
+      <div class="contact-badge"><i class="fas fa-headset"></i> Need Help? We're Here</div>
+      <div class="contact-divider"></div>
+      <button onclick="window.print()" class="print-quick" aria-label="Print this page"><i class="fas fa-print"></i></button>
+    </div>
+
+    <!-- Section 1: Reservation -->
+    <section id="reservation" class="tc-section">
+      <div style="display: flex; align-items: center; justify-content: start; gap: 20px;" >
+        <i class="fas fa-calendar-days section-icon"></i>
+        <h2>How to Make Your Tour Reservation</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card highlight">
+          <h3><i class="fas fa-headset"></i> Contact Us</h3>
+          <p>Reach out for personalized assistance with your booking:</p>
+          <ul class="contact-list">
+            <li><strong>Phone:</strong> +91-8595230598</li>
+            <li><strong>Email:</strong> operation@nextripexpedition.com</li>
+            <li><strong>Hours:</strong> Mon-Sat, 9:00 AM - 7:00 PM IST</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3><i class="fas fa-passport"></i> Passport Requirement</h3>
+          <div class="passport-alert">
+            <i class="fas fa-circle-info passport-icon"></i>
+            <p><strong>Important:</strong> A valid passport is required for all travelers. Your passport must be valid for a minimum of <mark>6 months after your date of return</mark>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Payment -->
+    <section id="payment" class="tc-section">
+      <div style="display: flex; align-items: center; justify-content: start; gap: 20px;">
+        <i class="fas fa-coins section-icon"></i>
+        <h2>Payment Terms</h2>
+      </div>
+      <div class="payment-steps">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3><i class="fas fa-hand-holding-dollar"></i> Deposit at Booking</h3>
+          <p class="step-desc">Secure your reservation with an initial payment</p>
+          <div class="step-details">
+            <span class="amount-badge">25% of total invoice</span>
+            <div class="payment-options">
+              <span class="option-tag"><i class="fas fa-credit-card"></i> Credit Card</span>
+              <span class="option-tag"><i class="fas fa-building-columns"></i> Bank Transfer</span>
+            </div>
+          </div>
+        </div>
+        <div class="step-arrow"><i class="fas fa-arrow-right-long"></i></div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3><i class="fas fa-file-invoice-dollar"></i> Final Payment</h3>
+          <p class="step-desc">Complete your booking before travel</p>
+          <div class="step-details">
+            <span class="timeline-badge"><i class="fas fa-clock"></i> 60-90 days prior to arrival*</span>
+            <p class="note">*Unless otherwise specified on your invoice</p>
+            <div class="payment-options">
+              <span class="option-tag primary"><i class="fas fa-building-columns"></i> Bank Transfer Only</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="section-note"><i class="fas fa-lightbulb"></i> <strong>Pro Tip:</strong> Mark your calendar for the final payment date to avoid booking cancellation.</p>
+    </section>
+
+    <!-- Section 3: Cancellation -->
+    <section id="cancellation" class="tc-section">
+      <div style="display: flex; align-items: center; justify-content: start; gap: 20px;">
+        <i class="fas fa-triangle-exclamation section-icon"></i>
+      <h2>Cancellation Policy</h2>
+      </div>
+      <div class="alert-box alert-critical">
+        <div class="alert-header"><i class="fas fa-circle-exclamation alert-icon"></i><strong>Important Liability Notice</strong></div>
+        <p>In the event of cancellation, you are solely responsible for any/all penalties imposed by the travel provider, tour operator, air carrier, hotel, etc. In the event of a delay and you cannot reach the destination, you will be solely responsible for all costs relating to the continuation of your trip. This might include air transportation, ground transportation, and hotel accommodations. In the event of total cancellation, you will be responsible for all penalties imposed by the travel provider.</p>
+      </div>
+      <div class="procedure-box">
+        <h3><i class="fas fa-list-ol"></i> How to Cancel</h3>
+        <ol class="procedure-steps">
+          <li>Cancellation requires <strong>written notification</strong> (email accepted)</li>
+          <li>Policy takes effect the day notification is received by <em>Next Trip Expedition</em></li>
+          <li>Penalties below apply unless otherwise specified on your invoice</li>
+        </ol>
+      </div>
+
+      <h3><i class="fas fa-chart-simple"></i> Cancellation Penalties</h3>
+      <p class="section-intro">Penalties are calculated based on when we receive your written cancellation notice:</p>
+      <div class="penalty-grid">
+        <div class="penalty-card low">
+          <div class="penalty-header"><i class="fas fa-calendar-check card-badge"></i><span class="severity-badge low">Low Impact</span></div>
+          <div class="penalty-timeframe"><i class="fas fa-arrow-right-long"></i><span>Booking → 90 days before arrival</span></div>
+          <div class="penalty-amount-wrapper"><span class="penalty-amount">10%</span><span class="penalty-label">of total invoice</span></div>
+          <div class="penalty-footer"><i class="fas fa-circle-check"></i><span>Most flexible option</span></div>
+        </div>
+        <div class="penalty-card medium">
+          <div class="penalty-header"><i class="fas fa-calendar-day card-badge"></i><span class="severity-badge medium">Moderate</span></div>
+          <div class="penalty-timeframe"><i class="fas fa-arrow-right-long"></i><span>89 → 60 days before arrival</span></div>
+          <div class="penalty-amount-wrapper"><span class="penalty-amount">25%</span><span class="penalty-label">of total price</span></div>
+          <div class="penalty-footer"><i class="fas fa-circle-info"></i><span>Standard cancellation window</span></div>
+        </div>
+        <div class="penalty-card high">
+          <div class="penalty-header"><i class="fas fa-calendar-week card-badge"></i><span class="severity-badge high">High Impact</span></div>
+          <div class="penalty-timeframe"><i class="fas fa-arrow-right-long"></i><span>59 → 30 days before arrival</span></div>
+          <div class="penalty-amount-wrapper"><span class="penalty-amount">50%</span><span class="penalty-label">of total price</span></div>
+          <div class="penalty-footer"><i class="fas fa-circle-exclamation"></i><span>Limited refund available</span></div>
+        </div>
+        <div class="penalty-card critical">
+          <div class="penalty-header"><i class="fas fa-calendar-xmark card-badge"></i><span class="severity-badge critical">No Refund</span></div>
+          <div class="penalty-timeframe"><i class="fas fa-arrow-right-long"></i><span>29 → 0 days before arrival</span></div>
+          <div class="penalty-amount-wrapper"><span class="penalty-amount">100%</span><span class="penalty-label">of total invoice</span></div>
+          <div class="penalty-footer critical"><i class="fas fa-ban"></i><span>Full charge applies</span></div>
+        </div>
+      </div>
+      <div class="penalty-legend">
+        <span class="legend-item"><span class="legend-dot low"></span> Low Penalty</span>
+        <span class="legend-item"><span class="legend-dot medium"></span> Moderate</span>
+        <span class="legend-item"><span class="legend-dot high"></span> High Impact</span>
+        <span class="legend-item"><span class="legend-dot critical"></span> No Refund</span>
+      </div>
+    </section>
+
+    <!-- Section 4: Invoice -->
+    <section id="invoice" class="tc-section">
+      <div style="display: flex; align-items: center; justify-content: start; gap: 20px;">
+        <i class="fas fa-file-invoice section-icon"></i>
+      <h2>Invoice Guidelines</h2>
+      </div>
+      <div class="checklist-container">
+        <div class="checklist-header"><i class="fas fa-clipboard-check"></i><h3><i class="fas fa-circle-check"></i> Please Review Your Invoice Carefully</h3></div>
+        <ul class="checklist">
+          <li><input type="checkbox" id="check1" disabled><label for="check1">Thoroughly review your invoice once received</label></li>
+          <li><input type="checkbox" id="check2" disabled><label for="check2">As the Customer, you are solely responsible for sharing invoice details with all travel companions</label></li>
+          <li><input type="checkbox" id="check3" disabled><label for="check3">Only one invoice is issued per booking (no duplicates)</label></li>
+          <li><input type="checkbox" id="check4" disabled><label for="check4">Passenger names must match complete legal names exactly</label></li>
+          <li><input type="checkbox" id="check5" disabled><label for="check5">Notify your Travel Specialist immediately for any changes or corrections</label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 5: Privacy -->
+    <section id="privacy" class="tc-section privacy-focus">
+      <div style="display: flex; align-items: center; justify-content: start; gap: 20px;">
+        <i class="fas fa-lock section-icon"></i>
+      <h2>Privacy Policy</h2>
+      </div>
+      <div class="privacy-cards">
+        <div class="privacy-card">
+          <i class="fas fa-eye card-icon"></i>
+          <h4>Transparent Data Collection</h4>
+          <p>We at <strong>Next Trip Expedition</strong> do not capture personal information without your knowledge and permission. Information is only requested when using our site's interactive features, products & services.</p>
+        </div>
+        <div class="privacy-card">
+          <i class="fas fa-plane-up card-icon"></i>
+          <h4>Essential Third-Party Sharing</h4>
+          <p>When you book with us, we share necessary personal details with airlines, hotels, car rentals, or other partners solely to fulfill your travel arrangements successfully.</p>
+        </div>
+        <div class="privacy-card trusted">
+          <i class="fas fa-shield-halved card-icon"></i>
+          <h4>We Never Sell Your Data</h4>
+          <p><strong>We do not sell</strong> any personal information to third parties. Information is only shared with alliance partners/vendors for promotional benefits based on your booking history with us.</p>
+          <div class="trust-badge"><i class="fas fa-user-lock"></i> Your Data, Your Control</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Updates -->
+    <section id="updates" class="tc-section">
+      <div style="display: flex; align-items: center; justify-content: start; gap: 20px;">
+        <i class="fas fa-rotate section-icon"></i>
+      <h2>Changes to Terms & Privacy Policy</h2>
+      </div>
+      <div class="update-card">
+        <div class="update-icon"><i class="fas fa-arrows-rotate"></i></div>
+        <div>
+          <p><strong>Next Trip Expedition</strong> reserves the right to change, amend, or update our policy/terms & conditions from time to time without prior notice to affiliates.</p>
+          <p class="update-subtext">We recommend reviewing this page periodically. Continued use of our services after updates constitutes acceptance of revised terms.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="tc-cta-section">
+      <div class="cta-content">
+        <h3><i class="fas fa-map-location-dot"></i> Ready to Explore India?</h3>
+        <p>Have questions about these terms? Our travel specialists are ready to help you plan your perfect journey.</p>
+        <div class="cta-buttons">
+          <a href="tel:+918595230598" class="btn btn-primary btn-lg"><i class="fas fa-phone"></i> Call Now</a>
+          <a href="mailto:operation@nextripexpedition.com" class="btn btn-outline btn-lg"><i class="fas fa-envelope"></i> Email Inquiry</a>
+          <button onclick="window.print()" class="btn btn-outline btn-lg"><i class="fas fa-print"></i> Print Page</button>
+        </div>
+        <p class="cta-note"><i class="fas fa-clock"></i> Average response time: Under 2 hours during business hours</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+
+
+
+<!-- ======================================================
+     FOOTER
+     ====================================================== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="index.php" style="margin-bottom: 15px;">
+    <div>
+      <img src="./assets/image/travel-logo.png" alt="Next Trip Expedition">
+    </div>
+        </a>
+      <p>Seek cultural immersion, natural wonders, or urban adventures — we craft journeys you'll never forget.</p>
+      <div class="social-row">
+        <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <a href="#home">Home</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#services">Services</a>
+      <a href="#about">About Us</a>
+      <a href="#trips">Packages</a>
+    </div>
+    <div class="footer-col">
+      <h4>Destinations</h4>
+      <a href="#">Nepal</a>
+      <a href="#">Bhutan</a>
+      <a href="#">India</a>
+      <a href="#">Paris</a>
+      <a href="#">Kedarnath</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <a href="tel:9654659085"><i class="fa-solid fa-phone"></i>+91 9654659085</a>
+      <a href="mailto:nextripexpedition@gmail.com"><i class="fa-solid fa-envelope"></i>nextripexpedition@gmail.com</a>
+      <a href="#"><i class="fa-solid fa-location-dot"></i>Sector-70, Noida, UP</a>
+      <a href="#"><i class="fa-brands fa-whatsapp"></i>WhatsApp Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>Next Trip Expedition</span>. All rights reserved. Designed with <span>❤</span></p>
+    <p style="color:#8a9aaa;font-size:0.78rem;">
+      <a href="#" style="color:#8a9aaa;margin-right:16px;">Privacy Policy</a>
+      <a href="terms-and-conduction.html" style="color:#8a9aaa;margin-right:16px;">Terms of Service</a>
+      <a href="#" style="color:#8a9aaa;">Sitemap</a>
+    </p>
+  </div>
+</footer>
+
+<script src="./assets/js/app.js"></script>
+</body>
+</html>
